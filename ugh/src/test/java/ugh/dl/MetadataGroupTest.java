@@ -598,4 +598,45 @@ public class MetadataGroupTest {
         assertTrue(fixture.isMetadataTypeBeRemoved(type3));
     }
 
+    /* Tests for isEmpty() */
+    @Test
+    public void testIsEmptyGivenNewGroup() {
+        assertTrue(fixture.isEmpty());
+    }
+
+    @Test
+    public void testIsEmptyGivenBlankMetadata() throws Exception {
+        Metadata place = new Metadata(prefs.getMetadataTypeByName("PlaceOfPublication"));
+        place.setValue("  ");
+        fixture.addMetadata(place);
+        assertTrue(fixture.isEmpty());
+    }
+
+    @Test
+    public void testIsEmptyGivenFilledMetadata() throws Exception {
+        Metadata place = new Metadata(prefs.getMetadataTypeByName("PlaceOfPublication"));
+        place.setValue("Berlin");
+        fixture.addMetadata(place);
+        assertFalse(fixture.isEmpty());
+    }
+
+    @Test
+    public void testIsEmptyGivenFilledPerson() throws Exception {
+        Person p = new Person(prefs.getMetadataTypeByName("PublisherPerson"));
+        p.setLastname("Doe");
+        fixture.addPerson(p);
+        assertFalse(fixture.isEmpty());
+    }
+
+    @Test
+    public void testIsEmptyGivenFilledSubGroup() throws Exception {
+        MetadataGroup sub = new MetadataGroup(prefs.getMetadataGroupTypeByName("LocationGroup"));
+        MetadataType type = sub.getType().getMetadataTypeList().get(0);
+        Metadata md = new Metadata(type);
+        md.setValue("value");
+        sub.addMetadata(md);
+        fixture.addMetadataGroup(sub);
+        assertFalse(fixture.isEmpty());
+    }
+
 }

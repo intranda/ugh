@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.apache.commons.lang3.StringUtils;
+
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.log4j.Log4j2;
@@ -193,6 +195,48 @@ public class MetadataGroup implements Serializable, HoldingElement {
             log.error(mtnae.getMessage());
             throw mtnae;
         }
+    }
+
+    /**
+     * A group is empty if neither it nor any of its sub groups holds a metadata, person or corporate with a value.
+     *
+     * @return true if the group carries no data
+     */
+    public boolean isEmpty() {
+        if (metadataList != null) {
+            for (Metadata meta : metadataList) {
+                if (StringUtils.isNotBlank(meta.getValue())) {
+                    return false;
+                }
+            }
+        }
+
+        if (corporateList != null) {
+            for (Corporate corp : corporateList) {
+                if (StringUtils.isNotBlank(corp.getMainName()) || StringUtils.isNotBlank(corp.getPartName()) || !corp.getSubNames().isEmpty()) {
+                    return false;
+                }
+            }
+        }
+
+        if (personList != null) {
+            for (Person per : personList) {
+                if (StringUtils.isNotBlank(per.getLastname()) || StringUtils.isNotBlank(per.getFirstname())) {
+                    return false;
+                }
+            }
+        }
+
+        List<MetadataGroup> subGroups = getAllMetadataGroups();
+        if (subGroups != null) {
+            for (MetadataGroup sub : subGroups) {
+                if (!sub.isEmpty()) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     @Override

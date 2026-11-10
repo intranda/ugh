@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>de.intranda.ugh</groupId>
     <artifactId>ugh-core</artifactId>
-    <version>5.0.41</version>
+    <version>5.0.42</version>
 
     <repositories>
         <repository>
@@ -29,7 +29,7 @@
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
-    
+
         <buildDate>${maven.build.timestamp}</buildDate>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
@@ -103,7 +103,7 @@
                         <arg>-proc:full</arg>
                         <arg>-Xlint:deprecation</arg>
                         <arg>-Xlint:unchecked</arg>
-                    </compilerArgs> 
+                    </compilerArgs>
                 </configuration>
             </plugin>
             <plugin>
@@ -139,7 +139,7 @@
                         </goals>
                     </execution>
                 </executions>
-            </plugin>            
+            </plugin>
             <plugin>
                 <groupId>pl.project13.maven</groupId>
                 <artifactId>git-commit-id-plugin</artifactId>

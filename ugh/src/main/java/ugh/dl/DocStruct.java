@@ -3012,52 +3012,12 @@ public class DocStruct implements Serializable, HoldingElement {
 
             List<MetadataGroup> iteratorList = new LinkedList<>(metadatalist);
             for (MetadataGroup md : iteratorList) {
-                if (isMetadataGroupEmpty(md)) {
+                if (md.isEmpty()) {
                     this.getAllMetadataGroups().remove(md);
                 }
             }
 
         }
-    }
-
-    /**
-     * Groups without metadata may have subgroups that are filled and should be kept
-     */
-    private static boolean isMetadataGroupEmpty(MetadataGroup group) {
-        if (group.getMetadataList() != null) {
-            for (Metadata meta : group.getMetadataList()) {
-                if (StringUtils.isNotBlank(meta.getValue())) {
-                    return false;
-                }
-            }
-        }
-
-        if (group.getCorporateList() != null) {
-            for (Corporate corp : group.getCorporateList()) {
-                if (StringUtils.isNotBlank(corp.getMainName()) || StringUtils.isNotBlank(corp.getPartName())
-                        || !corp.getSubNames().isEmpty()) {
-                    return false;
-                }
-            }
-        }
-
-        if (group.getPersonList() != null) {
-            for (Person per : group.getPersonList()) {
-                if (StringUtils.isNotBlank(per.getLastname()) || StringUtils.isNotBlank(per.getFirstname())) {
-                    return false;
-                }
-            }
-        }
-
-        if (group.getAllMetadataGroups() != null) {
-            for (MetadataGroup sub : group.getAllMetadataGroups()) {
-                if (!isMetadataGroupEmpty(sub)) {
-                    return false;
-                }
-            }
-        }
-
-        return true;
     }
 
     /***************************************************************************
